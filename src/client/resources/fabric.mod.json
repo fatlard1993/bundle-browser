@@ -3,7 +3,7 @@
   "id": "bundlebrowser",
   "version": "${version}",
   "name": "Bundle Browser",
-  "description": "A grid UI for viewing and extracting items from bundles - no more FILO frustration!",
+  "description": "Right-click a bundle to see all of it in a grid and take out any one item",
   "authors": [
     "fatlard1993"
   ],
