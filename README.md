@@ -1,30 +1,26 @@
 # Bundle Browser
 
-A client-side Fabric mod that provides a grid UI for viewing and extracting items from bundles.
+A client-side Fabric mod that opens a bundle as a grid, so you can take out any item in it.
 
 ![Bundle Browser Screenshot](screenshot.png)
 
 ## The Problem
 
-Vanilla bundles use a FILO (First In, Last Out) system - you can only extract the most recently added item. Want to grab something from the middle? You have to pull everything out one by one.
-
-## The Solution
-
-Bundle Browser lets you **right-click any bundle in your inventory** to open a chest-like grid view of its contents. Click any item to extract it directly, or use the "Empty All" button to dump everything at once.
-
-## Features
-
-- **Chest-like UI** - Familiar container styling that feels native to Minecraft
-- **Direct item selection** - Click any item in the bundle to extract it
-- **Empty All button** - Quickly dump all items to your inventory
-- **Client-side only** - Works on any server, no server-side installation needed
+A vanilla bundle hands its items back one at a time, newest first, or the one you scroll to over its tooltip. Getting at something buried in a full bundle means picking through it.
 
 ## Usage
 
-1. Open any container or your inventory
-2. Right-click on a non-empty bundle
-3. Click items to extract them, or use "Empty All"
-4. Press ESC or your inventory key to close
+**Right-click a bundle that has something in it**, with nothing on your cursor, in your inventory or any container screen. Its contents open in a chest-style grid, next out first, with each item's tooltip on hover.
+
+- **Click an item** and it lands in a free slot of your inventory. The bundle is taken apart down to that item and everything above it goes back in, so you need as many free inventory slots as the item's place in the grid; short of them, whatever came out goes back in.
+- **Empty All** moves everything into free inventory slots, stopping when your inventory is full.
+- **Esc** or your inventory key goes back to the screen you came from.
+
+It does nothing in the creative inventory, whose slots are not the server's.
+
+## Installing
+
+Client-side only, so it works on any server without being installed there.
 
 ## Development
 
