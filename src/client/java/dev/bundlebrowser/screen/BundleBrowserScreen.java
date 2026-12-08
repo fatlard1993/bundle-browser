@@ -138,7 +138,10 @@ public class BundleBrowserScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float delta = context.partialTicks();
         // Rendering must never take the client down: log once, close, let the parent recover
         try {
             // Don't call renderBackground here: it causes double blur
@@ -165,7 +168,7 @@ public class BundleBrowserScreen extends Screen {
                 }
             }
 
-            super.extractRenderState(context, mouseX, mouseY, delta);
+            super.extractRenderState(context);
 
             // Render tooltip last (on top of everything)
             if (hoveredSlot != null) {

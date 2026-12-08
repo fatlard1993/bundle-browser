@@ -28,7 +28,7 @@ public class BundleSlotWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor context) {
         Minecraft client = Minecraft.getInstance();
 
         context.fill(getX(), getY(), getX() + width, getY() + height, 0xFF8B8B8B);
@@ -51,7 +51,7 @@ public class BundleSlotWidget extends AbstractWidget {
         // isValidClickButton is the same gate mouseClicked already applied.
         if (isValidClickButton(click.buttonInfo()) && onClick != null && !itemStack.isEmpty()) {
             Minecraft.getInstance().getSoundManager().play(
-                    SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F)
+                    SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK)
             );
             this.onClick.accept(this);
         }
