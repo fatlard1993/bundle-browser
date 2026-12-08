@@ -4,12 +4,14 @@ import dev.bundlebrowser.BundleBrowserClient;
 import dev.bundlebrowser.screen.BundleBrowserScreen;
 import dev.bundlebrowser.util.BundleHelper;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -25,13 +27,13 @@ public abstract class HandledScreenMixin {
     @Unique
     private static boolean bundlebrowser$failureLogged = false;
 
-    @Inject(method = "slotClicked(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ContainerInput;)V",
+    @Inject(method = "slotClicked(Lnet/minecraft/client/gui/components/inventory/SlotWidget;IILnet/minecraft/world/inventory/ContainerInput;)V",
             at = @At("HEAD"),
             cancellable = true)
-    private void onSlotClick(Slot slot, int slotId, int button, ContainerInput actionType, CallbackInfo ci) {
+    private void onSlotClick(@Nullable SlotWidget slotWidget, int slotId, int button, ContainerInput actionType, CallbackInfo ci) {
         // Any failure here must decline and leave vanilla handling intact, never crash the client
         try {
-            bundlebrowser$tryOpenBrowser(slot, button, actionType, ci);
+            bundlebrowser$tryOpenBrowser(slotWidget == null ? null : slotWidget.slot(), button, actionType, ci);
         } catch (Exception e) {
             if (!bundlebrowser$failureLogged) {
                 bundlebrowser$failureLogged = true;
