@@ -3,12 +3,13 @@
 	"id": "bundle-browser-gametest",
 	"version": "1.0.0",
 	"name": "Bundle Browser smoke test",
-	"description": "Loads the mod, joins a world, and fails if anything on the way threw.",
+	"description": "Loads the mod and joins a world; the full run takes an item out of a bundle by keyboard.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
-			"dev.bundlebrowser.gametest.SmokeTest"
+			"dev.bundlebrowser.gametest.SmokeTest",
+			"dev.bundlebrowser.gametest.KeyboardTakesOut"
 		]
 	},
 	"depends": {
