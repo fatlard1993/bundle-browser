@@ -16,6 +16,8 @@ A vanilla bundle hands its items back one at a time, newest first, or the one yo
 - **Empty All** moves everything into free inventory slots, stopping when your inventory is full.
 - **Esc** or your inventory key goes back to the screen you came from.
 
+**By keyboard:** Ctrl+Enter on a bundle's slot is a right-click, so it opens the grid too. Tab and the arrow keys move between the items, the one you are on is lit with its tooltip beside it, and Enter or Space takes it out. The narrator reads each item, its column and row, and that Enter takes it out.
+
 It does nothing in the creative inventory, whose slots are not the server's.
 
 ## Installing

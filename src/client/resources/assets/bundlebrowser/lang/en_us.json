@@ -1,4 +1,6 @@
 {
   "bundlebrowser.screen.title": "Bundle",
-  "bundlebrowser.screen.empty": "Empty All"
+  "bundlebrowser.screen.empty": "Empty All",
+  "bundlebrowser.narration.usage.focused": "Press Enter to take it out",
+  "bundlebrowser.narration.usage.hovered": "Left-click to take it out"
 }

@@ -120,7 +120,7 @@ public class BundleBrowserScreen extends Screen {
             int x = slotStartX + col * SLOT_SIZE;
             int y = slotStartY + row * SLOT_SIZE;
 
-            BundleSlotWidget slot = new BundleSlotWidget(x, y, contents.get(i), i, this::onSlotClicked);
+            BundleSlotWidget slot = new BundleSlotWidget(x, y, contents.get(i), i, columns, rows, this::onSlotClicked);
             slotWidgets.add(slot);
             addRenderableWidget(slot);
         }
@@ -161,9 +161,11 @@ public class BundleBrowserScreen extends Screen {
                     false
             );
 
+            // The cell under the mouse, or the one keys moved focus to: isHighlighted is whichever
+            // the last input was, so a keyboard player sees the tooltip of the cell they're on
             hoveredSlot = null;
             for (BundleSlotWidget slot : slotWidgets) {
-                if (slot.isHovered()) {
+                if (slot.isHighlighted()) {
                     hoveredSlot = slot;
                     break;
                 }
