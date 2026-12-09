@@ -3,6 +3,10 @@
     "Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it."
   ],
   "versions": {
+    "1.1.10": [
+      "Taking an item out of a bundle in your own inventory puts it in a free slot, instead of leaving it on the cursor because the empty helmet slot came first.",
+      "The bundle grid works by keyboard: Ctrl+Enter on a bundle opens it, Enter takes out the item you are on, which is lit with its tooltip beside it, and the narrator reads its column and row."
+    ],
     "1.1.9": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
