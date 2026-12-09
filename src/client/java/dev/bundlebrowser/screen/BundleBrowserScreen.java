@@ -14,6 +14,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
@@ -224,11 +225,17 @@ public class BundleBrowserScreen extends Screen {
         return true;
     }
 
-    /** Matches on the slot's backing inventory, so it works across all container types. */
+    /**
+     * Matches on the slot's backing inventory, so it works across all container types. Only its
+     * main and hotbar squares: the player's own inventory screen also shows the armour and offhand
+     * squares, which are the same inventory, so the first empty one was the helmet's, which takes
+     * no sand, and the item taken out stayed on the cursor.
+     */
     private int findEmptyPlayerSlot(LocalPlayer player) {
         for (int i = 0; i < screenHandler.slots.size(); i++) {
             Slot slot = screenHandler.getSlot(i);
-            if (i != bundleSlotId && slot.container == player.getInventory() && slot.getItem().isEmpty()) {
+            if (i != bundleSlotId && slot.container == player.getInventory()
+                    && slot.getContainerSlot() < Inventory.INVENTORY_SIZE && slot.getItem().isEmpty()) {
                 return i;
             }
         }
