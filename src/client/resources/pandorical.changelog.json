@@ -3,6 +3,9 @@
     "Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it."
   ],
   "versions": {
+    "1.1.9": [
+      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+    ],
     "1.1.8": [
       "A mod menu icon: a container grid of six items, one lit under the cursor, over the bundle they came out of.",
       "The short description says what right-clicking a bundle does, in the house form.",
