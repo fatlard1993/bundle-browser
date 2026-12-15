@@ -20,14 +20,16 @@ A vanilla bundle hands its items back one at a time, newest first, or the one yo
 
 It does nothing in the creative inventory, whose slots are not the server's.
 
-## Installing
+## Setting it up
+
+### Installing
 
 Client-side only, so it works on any server without being installed there.
 
-## Development
+### Development
 
 Installing and building are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
