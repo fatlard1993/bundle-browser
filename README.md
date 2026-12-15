@@ -1,6 +1,6 @@
 # Bundle Browser
 
-A client-side Fabric mod that opens a bundle as a grid, so you can take out any item in it.
+Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it.
 
 ![Bundle Browser Screenshot](screenshot.png)
 
