@@ -26,6 +26,7 @@ public class BundleBrowserScreen extends Screen {
     private static final int BORDER_LEFT = 7;
     private static final int BORDER_TOP = 17;
     private static final int TITLE_Y = 6;
+    private static final int MAX_COLUMNS = 9;
 
     private final int bundleSlotId;
     private final AbstractContainerScreen<?> parentScreen;
@@ -84,37 +85,22 @@ public class BundleBrowserScreen extends Screen {
         contents = BundleHelper.getContents(currentBundle);
         int itemCount = contents.size();
 
-        // Calculate grid size (like a chest: up to 9 columns, variable rows)
-        if (itemCount <= 9) {
-            columns = Math.max(1, itemCount);
-            rows = 1;
-        } else if (itemCount <= 18) {
-            columns = 9;
-            rows = 2;
-        } else if (itemCount <= 27) {
-            columns = 9;
-            rows = 3;
-        } else if (itemCount <= 36) {
-            columns = 9;
-            rows = 4;
-        } else if (itemCount <= 45) {
-            columns = 9;
-            rows = 5;
-        } else {
-            columns = 9;
-            rows = 6;
-        }
+        // Like a chest: up to 9 columns, and as many rows as the items need. A bundle holds up to
+        // 64 different things, which is 8 rows
+        columns = Math.max(1, Math.min(MAX_COLUMNS, itemCount));
+        rows = Math.max(1, (itemCount + columns - 1) / columns);
 
         containerWidth = BORDER_LEFT * 2 + columns * SLOT_SIZE + 4;
         containerHeight = BORDER_TOP + rows * SLOT_SIZE + 14 + 28; // Extra space for button
 
         containerX = (width - containerWidth) / 2;
-        containerY = (height - containerHeight) / 2;
+        // Never above the top edge, where the title and first row would be out of reach
+        containerY = Math.max(0, (height - containerHeight) / 2);
 
         int slotStartX = containerX + BORDER_LEFT + 1;
         int slotStartY = containerY + BORDER_TOP + 1;
 
-        for (int i = 0; i < contents.size() && i < rows * columns; i++) {
+        for (int i = 0; i < contents.size(); i++) {
             int col = i % columns;
             int row = i / columns;
             int x = slotStartX + col * SLOT_SIZE;
