@@ -1,5 +1,7 @@
 # Bundle Browser
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/bundle-browser"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it.
 
 ![Bundle Browser Screenshot](screenshot.png)
