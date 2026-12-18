@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"dev.bundlebrowser.gametest.SmokeTest",
 			"dev.bundlebrowser.gametest.KeyboardTakesOut",
-			"dev.bundlebrowser.gametest.EveryItemInReach"
+			"dev.bundlebrowser.gametest.EveryItemInReach",
+			"dev.bundlebrowser.gametest.FarItemTakesOut"
 		]
 	},
 	"depends": {

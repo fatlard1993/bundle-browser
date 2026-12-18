@@ -12,13 +12,18 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BundleContents;
 
 /** Grid view of a bundle's contents, styled like a chest screen. */
 public class BundleBrowserScreen extends Screen {
@@ -196,8 +201,8 @@ public class BundleBrowserScreen extends Screen {
     }
 
     /**
-     * The extraction chain spans many frames via nested client.execute calls, so the player
-     * can change screens mid-chain. Checking containerId is not enough to detect that: the
+     * Taking out spans a few frames via nested client.execute calls, so the player
+     * can change screens in between. Checking containerId is not enough to detect that: the
      * creative screen's ItemPickerMenu reuses containerId 0, the same id as InventoryMenu,
      * so vanilla's mismatched-container guard passes and our clicks would land on a
      * client-side fake menu our slot indices were never computed against. Only menu
@@ -231,121 +236,58 @@ public class BundleBrowserScreen extends Screen {
     }
 
     private void onSlotClicked(BundleSlotWidget slot) {
-        // Due to FILO, to get item at index N, we need to extract N+1 items
-        // Items are displayed in extraction order (index 0 = next to extract)
-        extractSpecificItem(slot.getIndex());
+        takeOut(slot.getIndex());
     }
 
-    private void extractSpecificItem(int targetIndex) {
+    /**
+     * Takes the item at {@code index} out in one click, the way vanilla's scroll-wheel selection
+     * does: select it on the bundle, then right-click the bundle, which removes the selected item
+     * onto the cursor. Then it goes in a free inventory square, or stays on the cursor if there is none.
+     */
+    private void takeOut(int index) {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer player = client.player;
         if (player == null || client.gameMode == null) return;
 
-        final int extractCount = targetIndex + 1;
-
         client.execute(() -> {
             client.setScreenAndShow(parentScreen);
-            extractItemsAndKeepLast(client, player, extractCount, new ArrayList<>());
-        });
-    }
-
-    private void extractItemsAndKeepLast(Minecraft client, LocalPlayer player,
-            int remaining, List<Integer> extractedSlots) {
-        if (remaining <= 0) {
-            if (extractedSlots.size() > 1) {
-                // Keep the last extracted item (the target); return the rest, first extracted first
-                putBackItems(client, player,
-                        List.copyOf(extractedSlots.subList(0, extractedSlots.size() - 1)), 0);
-            } else {
-                reopenBrowser(client);
-            }
-            return;
-        }
-
-        if (!menuStillActive(client)) return;
-
-        client.execute(() -> {
-            if (!menuStillActive(client)) return;
-            // Right-click to extract from bundle
-            client.gameMode.handleContainerInput(syncId, bundleSlotId, 1, ContainerInput.PICKUP, player);
-
             client.execute(() -> {
                 if (!menuStillActive(client)) return;
-                int emptySlot = findEmptyPlayerSlot(player);
-                if (emptySlot == -1) {
-                    // No room: put cursor item back in bundle and abort
-                    BundleBrowserClient.LOGGER.debug("No empty inventory slot for extraction, aborting");
-                    client.gameMode.handleContainerInput(syncId, bundleSlotId, 0, ContainerInput.PICKUP, player);
-                    client.execute(() -> abortExtraction(client, player, extractedSlots));
+                ClientPacketListener connection = client.getConnection();
+                ItemStack bundle = screenHandler.getSlot(bundleSlotId).getItem();
+                BundleContents contents = bundle.get(DataComponents.BUNDLE_CONTENTS);
+                // A right-click with something on the cursor puts it in rather than taking out
+                if (connection == null || !BundleHelper.isBundle(bundle) || contents == null
+                        || index >= contents.size() || !screenHandler.getCarried().isEmpty()) {
+                    reopenBrowser(client);
                     return;
                 }
 
-                // Place extracted item in the empty slot
-                client.gameMode.handleContainerInput(syncId, emptySlot, 0, ContainerInput.PICKUP, player);
-                extractedSlots.add(emptySlot);
-
-                extractItemsAndKeepLast(client, player, remaining - 1, extractedSlots);
-            });
-        });
-    }
-
-    /**
-     * Abort an in-progress extraction by putting all extracted items back into the bundle.
-     */
-    private void abortExtraction(Minecraft client, LocalPlayer player,
-            List<Integer> extractedSlots) {
-        if (extractedSlots.isEmpty()) {
-            reopenBrowser(client);
-            return;
-        }
-
-        if (!menuStillActive(client)) return;
-
-        int slotToReturn = extractedSlots.remove(extractedSlots.size() - 1);
-
-        client.execute(() -> {
-            if (!menuStillActive(client)) return;
-            // Pick up item from where we stashed it
-            client.gameMode.handleContainerInput(syncId, slotToReturn, 0, ContainerInput.PICKUP, player);
-
-            client.execute(() -> {
-                if (!menuStillActive(client)) return;
-                // Put it back into the bundle
-                client.gameMode.handleContainerInput(syncId, bundleSlotId, 0, ContainerInput.PICKUP, player);
-
-                client.execute(() -> abortExtraction(client, player, extractedSlots));
-            });
-        });
-    }
-
-    /** Returns slotsToPutBack[nextIndex..] to the bundle in order, then reopens the browser. */
-    private void putBackItems(Minecraft client, LocalPlayer player,
-            List<Integer> slotsToPutBack, int nextIndex) {
-        // Counting up against the list size cannot index below zero, whatever the caller passes
-        if (nextIndex >= slotsToPutBack.size()) {
-            reopenBrowser(client);
-            return;
-        }
-
-        if (!menuStillActive(client)) return;
-
-        int slotToPutBack = slotsToPutBack.get(nextIndex);
-
-        client.execute(() -> {
-            if (!menuStillActive(client)) return;
-            // Pick up item
-            client.gameMode.handleContainerInput(syncId, slotToPutBack, 0, ContainerInput.PICKUP, player);
-
-            client.execute(() -> {
-                if (!menuStillActive(client)) return;
-                // Put into bundle (left-click on bundle with item on cursor)
-                client.gameMode.handleContainerInput(syncId, bundleSlotId, 0, ContainerInput.PICKUP, player);
+                // Selecting is a toggle (picking the selected item again clears it), and -1 always
+                // clears, so clearing first makes the second packet select the index whatever was
+                // selected before. Both sides change, as vanilla's BundleMouseActions does, so the
+                // client predicts the same item the server takes out
+                select(connection, bundle, -1);
+                select(connection, bundle, index);
+                client.gameMode.handleContainerInput(syncId, bundleSlotId, 1, ContainerInput.PICKUP, player);
 
                 client.execute(() -> {
-                    putBackItems(client, player, slotsToPutBack, nextIndex + 1);
+                    if (!menuStillActive(client)) return;
+                    int emptySlot = findEmptyPlayerSlot(player);
+                    if (emptySlot == -1) {
+                        BundleBrowserClient.LOGGER.debug("No free inventory square, leaving the item on the cursor");
+                        return;
+                    }
+                    client.gameMode.handleContainerInput(syncId, emptySlot, 0, ContainerInput.PICKUP, player);
+                    reopenBrowser(client);
                 });
             });
         });
+    }
+
+    private void select(ClientPacketListener connection, ItemStack bundle, int index) {
+        BundleItem.toggleSelectedItem(bundle, index);
+        connection.send(new ServerboundSelectBundleItemPacket(bundleSlotId, index));
     }
 
     private void reopenBrowser(Minecraft client) {

@@ -20,12 +20,9 @@ public class BundleHelper {
     }
 
     /**
-     * Bundle contents in extraction order (first item = next to be extracted via right-click).
-     *
-     * CRITICAL ASSUMPTION: itemCopies() yields FILO order (most recently added first).
-     * The extraction algorithm in BundleBrowserScreen.extractSpecificItem() depends on this:
-     * item at index N requires extracting N+1 items via right-click to reach it. If a
-     * Minecraft version changes this ordering, the extraction index calculation breaks.
+     * Bundle contents in the bundle's own order: the item at index N is the one that selecting
+     * index N on the bundle and right-clicking it takes out, and index 0 is what a plain
+     * right-click takes.
      */
     public static List<ItemStack> getContents(ItemStack bundle) {
         List<ItemStack> items = new ArrayList<>();

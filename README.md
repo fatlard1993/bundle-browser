@@ -14,7 +14,7 @@ A vanilla bundle hands its items back one at a time, newest first, or the one yo
 
 **Right-click a bundle that has something in it**, with nothing on your cursor, in your inventory or any container screen. Its contents open in a chest-style grid, next out first, with each item's tooltip on hover.
 
-- **Click an item** and it lands in a free slot of your inventory. The bundle is taken apart down to that item and everything above it goes back in, so you need as many free inventory slots as the item's place in the grid; short of them, whatever came out goes back in.
+- **Click an item** and it lands in a free slot of your inventory, and the rest of the bundle stays as it was. It comes out on its own, the way an item you scroll to does, so one free slot is enough wherever it sits in the grid; with none free, it stays on your cursor.
 - **Empty All** moves everything into free inventory slots, stopping when your inventory is full.
 - **Esc** or your inventory key goes back to the screen you came from.
 
