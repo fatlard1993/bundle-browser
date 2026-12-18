@@ -4,7 +4,7 @@
 
 Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it.
 
-![A bundle of string, redstone, bones, feathers and diamonds open as one row, with Empty All under it](screenshot.png)
+![A bundle of string, redstone, bones, feathers and diamonds open as one row, with Empty All under it](screenshots/bundle.jpg)
 
 ## The problem
 
