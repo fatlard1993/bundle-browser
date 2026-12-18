@@ -4,9 +4,9 @@
 
 Right-click a bundle and it opens as a grid, so you can take the one item you want out of the middle instead of unpacking everything sitting on top of it.
 
-![Bundle Browser Screenshot](screenshot.png)
+![A bundle of string, redstone, bones, feathers and diamonds open as one row, with Empty All under it](screenshot.png)
 
-## The Problem
+## The problem
 
 A vanilla bundle hands its items back one at a time, newest first, or the one you scroll to over its tooltip. Getting at something buried in a full bundle means picking through it.
 
@@ -26,7 +26,7 @@ It does nothing in the creative inventory, whose slots are not the server's.
 
 ### Installing
 
-Client-side only, so it works on any server without being installed there.
+Client-side only, so it works on any server without being installed there. It needs [Fabric API](https://modrinth.com/mod/fabric-api) beside it.
 
 ### Development
 
