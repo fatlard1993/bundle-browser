@@ -6,8 +6,7 @@
   "versions": {
     "1.1.13": [
       "The grid grows a row for every nine items, so all 64 kinds a bundle can hold show and the arrow keys reach them.",
-      "An item anywhere in the grid comes out in one step and needs only one free slot, so the last of a full bundle's 64 kinds can be taken out too.",
-      "The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+      "An item anywhere in the grid comes out in one step and needs only one free slot, so the last of a full bundle's 64 kinds can be taken out too."
     ],
     "1.1.10": [
       "Taking an item out of a bundle in your own inventory puts it in a free slot, instead of leaving it on the cursor because the empty helmet slot came first.",
